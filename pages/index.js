@@ -12,12 +12,38 @@ import code from "../public/code.png";
 import design from "../public/design.png";
 import consulting from "../public/consulting.png";
 import Image from "next/image";
-import web1 from "../public/web1.png";
-import web2 from "../public/web2.png";
-import web3 from "../public/web3.png";
-import web4 from "../public/web4.png";
-import web5 from "../public/web5.png";
-import web6 from "../public/web6.png";
+const projects = [
+  {
+    title: "Fair-Heart",
+    subtitle: "Gender bias in heart disease prediction",
+    link: "https://github.com/Sanjidakter/Fair-Heart",
+    points: [
+      "Audited a heart disease prediction model for fairness between women and men.",
+      "Found that the model reached 87% accuracy but missed 10.4% more heart disease cases in women.",
+      "Used SHAP and model coefficients to explain why.",
+      "Applied fairness methods with Fairlearn and cut the gap to 4.2%, at a cost of 4 points of accuracy.",
+    ],
+    tags: ["Python", "scikit-learn", "SHAP", "Fairlearn"],
+  },
+  {
+    title: "The Birds",
+    subtitle: "Bird species image classification",
+    link: "https://github.com/Sanjidakter/the-birds",
+    points: [
+      "Built image classifiers for bird species using EfficientNet and VGG11.",
+      "Compared model performance and tested different data augmentation strategies.",
+      "Used Grad-CAM to show which image regions drove predictions for the best and worst classes.",
+    ],
+    tags: ["Python", "PyTorch", "CNNs", "Grad-CAM"],
+  },
+];
+
+const webProjects = [
+  { name: "Toy Store", link: "https://toy-store-learn.web.app/" },
+  { name: "Chef Recipe Book", link: "https://chef-recipe-book-ffb0b.web.app" },
+  { name: "GIOIA", link: "https://sanjidakter.github.io/GIOIA/" },
+  { name: "Netlify web app", link: "https://peppy-granita-c99b8c.netlify.app" },
+];
 
 export default function Home() {
   // State variables for the form fields
@@ -102,81 +128,65 @@ export default function Home() {
           <div>
             <h3 className="text-3xl py-1 dark:text-white ">Projects</h3>
             <p className="text-md py-2 leading-8 text-gray-800 dark:text-gray-200">
-              During my academic years in Computer Science and Engineering
-              (CSE), I have undertaken numerous projects as part of my web
-              courses, honing my skills and knowledge in the field.
-              Additionally, I have pursued several personal projects that have
-              allowed me to explore and apply my expertise in web development.
-              These
-              <span className="text-teal-500"> knowledge </span>
-              and <span className="text-teal-500">keen interest </span>
-              have equipped me with practical hands-on experience and a deep
-              understanding of creating dynamic and engaging digital solutions.
+              I am an MSc Data Science student at the IT University of
+              Copenhagen. In my projects, I work with real datasets, check
+              results carefully and explain
+              <span className="text-teal-500"> why </span>
+              a model behaves the way it does.
             </p>
           </div>
-          <div className="flex flex-col gap-10 py-10 lg:flex-row lg:flex-wrap justify-center">
-            <div className="basis-1/3 flex-2 ">
-              <a
-                href="https://toy-store-learn.web.app/"
-                target="_blank"
-                rel="noopener noreferrer"
+          <div className="flex flex-col gap-10 py-10 lg:flex-row">
+            {projects.map((project) => (
+              <div
+                key={project.title}
+                className="flex-1 shadow-lg p-8 rounded-xl dark:bg-white flex flex-col"
               >
-                <Image
-                  className="rounded-lg object-cover"
-                  width={"100%"}
-                  height={"100%"}
-                  layout="responsive"
-                  src={web1}
-                />
-              </a>
-            </div>
-            <div className="basis-1/3 flex-2">
-              <a
-                href="https://chef-recipe-book-ffb0b.web.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="rounded-lg object-cover"
-                  width={"100%"}
-                  height={"100%"}
-                  layout="responsive"
-                  src={web2}
-                  alt="Description of the image"
-                />
-              </a>
-            </div>
-
-            <div className="basis-1/3 flex-2">
-              <a
-                href="https://sanjidakter.github.io/GIOIA/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="rounded-lg object-cover"
-                  width={"100%"}
-                  height={"100%"}
-                  layout="responsive"
-                  src={web3}
-                />
-              </a>
-            </div>
-            <div className="basis-1/3 flex-2">
-              <a
-                href="https://peppy-granita-c99b8c.netlify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="rounded-lg object-cover"
-                  width={"100%"}
-                  height={"100%"}
-                  layout="responsive"
-                  src={web4}
-                />
-              </a>
-            </div>
+                <h4 className="text-2xl font-medium text-teal-600">
+                  {project.title}
+                </h4>
+                <p className="text-gray-600 pb-4">{project.subtitle}</p>
+                <ul className="list-disc pl-5 space-y-2 text-gray-800 leading-7">
+                  {project.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2 pt-6">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="bg-teal-50 text-teal-700 text-sm px-3 py-1 rounded-full"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto pt-6 inline-flex items-center gap-2 text-teal-600 font-medium"
+                >
+                  <AiFillGithub className="text-xl" /> View code on GitHub
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="pt-4">
+            <h4 className="text-xl py-1 dark:text-white">Earlier web projects</h4>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 py-2">
+              {webProjects.map((web) => (
+                <li key={web.link}>
+                  <a
+                    href={web.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-teal-600 dark:text-teal-400 underline"
+                  >
+                    {web.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
